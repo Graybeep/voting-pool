@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Login - VoteOnline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1551269901-5c5e14c25df7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center center / cover no-repeat;
+        }
+        
+        .login-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-logo i {
+            margin-right: 10px;
+        }
+        
+        .home-link {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .home-link i {
+            margin-right: 5px;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 80px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .error-message {
+            color: #f72585;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .password-input-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            z-index: 2;
+        }
+
+        /* Floating animation */
+        .login-container:hover {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header class="login-header">
+        <a href="index.html" class="header-logo">
+            <i class="fas fa-vote-yea"></i> VoteOnline
+        </a>
+        <a href="index.html" class="home-link">
+            <i class="fas fa-home"></i> Home
+        </a>
+    </header>
+
+    <div class="login-container">
+        <h1 class="login-title">Voter Login</h1>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="voterId">Voter ID</label>
+                <input type="text" id="voterId" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="voterPassword">Password</label>
+                <div class="password-input-container">
+                    <input type="password" id="voterPassword" class="form-control" required>
+                    <i class="fas fa-eye-slash toggle-password"></i>
+                </div>
+            </div>
+            <div class="error-message" id="errorMessage">
+                Invalid Voter ID or Password
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+    </div>
+
+    <script>
+    // Password toggle
+    document.querySelector('.toggle-password').addEventListener('click', function() {
+        const input = this.previousElementSibling;
+        input.type = input.type === 'password' ? 'text' : 'password';
+        this.classList.toggle('fa-eye-slash');
+        this.classList.toggle('fa-eye');
+    });
+
+    // Enhanced login handler
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const voterId = document.getElementById('voterId').value.trim();
+        const password = document.getElementById('voterPassword').value;
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Load data
+        const voters = JSON.parse(localStorage.getItem('votersData') || '[]');
+        const election = JSON.parse(localStorage.getItem('electionData') || '{}');
+        
+        // Find voter
+        const voter = voters.find(v => v.id === voterId);
+        
+        // Validate (check both individual AND common password)
+        if (voter && (voter.password === password || password === election.commonPassword)) {
+            // Successful login
+            localStorage.setItem('currentVoter', JSON.stringify(voter));
+            window.location.href = `voter.html?voterId=${voterId}`;
+        } else {
+            // Failed login
+            errorMessage.textContent = voter ? 'Wrong password' : 'Voter ID not found';
+            errorMessage.style.display = 'block';
+            errorMessage.style.animation = 'shake 0.5s';
+            setTimeout(() => errorMessage.style.animation = '', 500);
+        }
+    });
+
+    // Shake animation for errors
+    document.head.insertAdjacentHTML('beforeend', `
+        <style>
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-5px); }
+                40%, 80% { transform: translateX(5px); }
+            }
+        </style>
+    `);
+</script>
+</body>
+</html>
